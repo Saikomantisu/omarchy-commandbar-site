@@ -33,4 +33,4 @@ export const GITHUB_URL = "https://github.com/Saikomantisu/omarchy-commandbar";
 export const INSTALL_COMMAND = `omarchy plugin add ${GITHUB_URL} --enable`;
 
 /** Current plugin version from the upstream manifest.json. */
-export const COMMAND_BAR_VERSION = "1.4.0";
+export const COMMAND_BAR_VERSION = "1.4.1";
