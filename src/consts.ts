@@ -30,6 +30,10 @@ export const NOINDEX_ROUTES: string[] = ["/404"];
 export const GITHUB_URL = "https://github.com/Saikomantisu/omarchy-commandbar";
 
 /** One-line install command shown across the site. */
+/** Command Bar's listing on the Omarchy plugin marketplace. */
+export const MARKETPLACE_URL =
+  "https://plugins.omarchy.org/plugin.html?id=io.github.saikomantisu.commandbar";
+
 export const INSTALL_COMMAND = `omarchy plugin add ${GITHUB_URL} --enable`;
 
 /** Current plugin version from the upstream manifest.json. */
