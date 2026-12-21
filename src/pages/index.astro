@@ -22,6 +22,7 @@ import {
   COMMAND_BAR_VERSION,
   GITHUB_URL,
   INSTALL_COMMAND,
+  MARKETPLACE_URL,
   SITE_DESCRIPTION,
   SITE_IMAGE,
   SITE_NAME,
@@ -108,7 +109,8 @@ rm -rf ~/.cache/omarchy-commandbar ~/.config/omarchy/extensions/commandbar.json`
       <Paragraph slot="column2" maxWidth={36} class="color-faded">
         Type an app name or calculation directly. Use prefixes such as
         <Kbd>w</Kbd> for windows, <Kbd>b</Kbd> for bookmarks, <Kbd>:</Kbd>
-        for emoji and <Kbd>kill</Kbd> for processes. Type <Kbd>?</Kbd> for help and examples.
+        for emoji and <Kbd>kill</Kbd> for processes. Type <Kbd>?</Kbd> for help
+        and examples.
       </Paragraph>
     </ContentWrapper>
   </Section>
@@ -202,48 +204,83 @@ rm -rf ~/.cache/omarchy-commandbar ~/.config/omarchy/extensions/commandbar.json`
   <Section id="faq">
     <ContentWrapper variant="sticky-content">
       <Eyebrow>FAQ</Eyebrow>
-      <Heading maxWidth={20}>Questions, answered.</Heading>
+      <Heading maxWidth={20}>Before you install.</Heading>
       <Accordion slot="column2" openFirst={true}>
         <AccordionItem heading="Does it replace the Omarchy menu?">
           <Paragraph class="color-faded">
-            No. It leaves the menu on Super + Space alone and sits beside it on
-            Super + Period. It is an alternative to the separate emoji picker,
-            calculator and agent picker, each of which has its own key.
+            No. The menu stays on Super + Space, and Command Bar opens next to
+            it on Super + Period. It can stand in for the emoji picker,
+            calculator and agent picker, though, so that's three fewer keys to
+            remember.
+          </Paragraph>
+        </AccordionItem>
+        <AccordionItem heading="How is it different from Raycast or other launchers?">
+          <Paragraph class="color-faded">
+            Raycast only runs on macOS. Command Bar is made for Omarchy. It
+            opens next to the Omarchy menu, uses your Omarchy theme, and keeps
+            every setting in one JSON file. Apps, windows, files, bookmarks,
+            maths, currency and your own commands all show up in the same bar.
+          </Paragraph>
+        </AccordionItem>
+        <AccordionItem heading="Does it match my Omarchy theme?">
+          <Paragraph class="color-faded">
+            Yes. It uses the same colors and font as your Omarchy menu, so when
+            you switch themes, the bar switches with them. If a theme restyles
+            the menu, the bar picks that up too.
           </Paragraph>
         </AccordionItem>
         <AccordionItem heading="Does anything leave my machine?">
           <Paragraph class="color-faded">
-            Currency conversions fetch exchange rates when needed, using a daily
-            cache. Web searches open in your browser. AI prompts go to the agent
-            or chat website you select. File search reads names, not file
-            contents, and bookmarks are read from your browser's profile on
-            your machine. The bar stores its cache locally.
+            Only when you ask for something online. Currency conversion fetches
+            exchange rates and keeps them for a day. Web searches open in your
+            browser. AI prompts go to the agent or chat site you pick. File
+            search reads file names, never what's inside them. Bookmarks come
+            straight from your browser's profile on disk, and the cache stays
+            local.
           </Paragraph>
         </AccordionItem>
         <AccordionItem heading="What does the ai command do?">
           <Paragraph class="color-faded">
-            It opens your default Omarchy agent in a terminal with your prompt.
-            The agent uses auto-approve and can run commands without asking. If
-            no default is set, it opens the agent picker. Separate results can
-            open the prompt in configured chat websites such as ChatGPT and
-            Claude.
+            It opens your default Omarchy agent in a terminal and hands it your
+            prompt. Worth knowing: the agent runs with auto-approve, so it can
+            run commands without asking you first. With no default set, you get
+            the agent picker instead. Other results send the same prompt to chat
+            sites you've set up, like ChatGPT or Claude.
           </Paragraph>
         </AccordionItem>
         <AccordionItem heading="Can I change the hotkey?">
           <Paragraph class="color-faded">
-            Yes. Set hotkey in your commandbar.json and save. The default is
-            Super + Period.
+            Yes. Change hotkey in commandbar.json and save. Super + Period is
+            the default.
           </Paragraph>
         </AccordionItem>
         <AccordionItem heading="Can I add my own commands?">
           <Paragraph class="color-faded">
-            Yes. Add entries to the commands list in your config, each with a
-            keyword, a title and either a web address to open or a command to
-            run.
+            Yes. Add an entry to commands in your config with a keyword, a
+            title, and either a URL to open or a shell command to run. The Arch
+            Wiki example above is a good starting point.
+          </Paragraph>
+        </AccordionItem>
+        <AccordionItem heading="Is it on the Omarchy plugin marketplace?">
+          <Paragraph class="color-faded">
+            Yes. You'll find it under Productivity on the{" "}
+            <a href={MARKETPLACE_URL} target="_blank" rel="noopener noreferrer">
+              Omarchy plugin marketplace
+            </a>
+            , and it installs the same way from there.
           </Paragraph>
         </AccordionItem>
         <AccordionItem heading="How do I remove it?">
-          <CodeBlock variant="plain" label="Terminal" code={removeCommands} copyEventCommand="remove" />
+          <Paragraph class="color-faded">
+            Paste this into a terminal. It removes the plugin, its cache and
+            your config.
+          </Paragraph>
+          <CodeBlock
+            variant="plain"
+            label="Terminal"
+            code={removeCommands}
+            copyEventCommand="remove"
+          />
         </AccordionItem>
       </Accordion>
     </ContentWrapper>
