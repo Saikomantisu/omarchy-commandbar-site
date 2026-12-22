@@ -17,7 +17,8 @@ export const SITE_URL =
 /** BCP 47 locale tag used to format dates and numbers. */
 export const SITE_LOCALE = "en-US";
 
-export const SITE_IMAGE = "/og-image.png";
+/** Default social image, 1200 x 630. Rename the file whenever it changes so caches refresh. */
+export const SITE_IMAGE = "/og-image-v2.jpg";
 
 /** Alt text for the default social image. */
 export const SITE_IMAGE_ALT =
@@ -25,6 +26,10 @@ export const SITE_IMAGE_ALT =
 
 /** Routes excluded from search and the sitemap. Surrounding slashes are ignored. */
 export const NOINDEX_ROUTES: string[] = ["/404"];
+
+/** Author's site and X profile, linked in the footer. */
+export const AUTHOR_URL = "https://ravinath.dev";
+export const AUTHOR_X_URL = "https://x.com/ravdotdev";
 
 /** Repository that holds the plugin. */
 export const GITHUB_URL = "https://github.com/Saikomantisu/omarchy-commandbar";
@@ -36,5 +41,12 @@ export const MARKETPLACE_URL =
 
 export const INSTALL_COMMAND = `omarchy plugin add ${GITHUB_URL} --enable`;
 
-/** Current plugin version from the upstream manifest.json. */
-export const COMMAND_BAR_VERSION = "1.4.1";
+/** Plugin manifest read at build time for the current version. */
+export const PLUGIN_MANIFEST_URL =
+  "https://raw.githubusercontent.com/Saikomantisu/omarchy-commandbar/main/manifest.json";
+
+/**
+ * Version shown when the manifest can't be read during a build, so the build
+ * never fails on a network error. The live value comes from `PLUGIN_MANIFEST_URL`.
+ */
+export const COMMAND_BAR_VERSION_FALLBACK = "1.4.1";

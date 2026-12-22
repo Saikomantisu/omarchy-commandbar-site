@@ -17,8 +17,9 @@ How to build pages in this project so they stay consistent and cheap to change. 
 ## Framework releases
 
 The `lumos` metadata in `package.json` records the framework release used by
-this site. Keep it separate from the site's `version` and the plugin's
-`COMMAND_BAR_VERSION` in `src/consts.ts`.
+this site. Keep it separate from the site's `version` and the plugin's version,
+which `src/data/plugin-version.ts` reads from the plugin's `manifest.json` at
+build time (`COMMAND_BAR_VERSION_FALLBACK` in `src/consts.ts` covers a failed read).
 
 ## Custom components
 
