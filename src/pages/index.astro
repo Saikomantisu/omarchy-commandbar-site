@@ -19,9 +19,9 @@ import { getFeatureGroups } from "@/data/feature-groups";
 import { getPluginVersion } from "@/data/plugin-version";
 import FeatureExplorer from "@/components/content/FeatureExplorer.astro";
 import HeroDesktop from "@/components/content/HeroDesktop.astro";
-import InstallCommand from "@/components/content/InstallCommand.astro";
 import {
   GITHUB_URL,
+  INSTALL_COMMAND,
   MARKETPLACE_URL,
   SITE_DESCRIPTION,
   SITE_IMAGE,
@@ -141,7 +141,7 @@ rm -rf ~/.cache/omarchy-commandbar ~/.config/omarchy/extensions/commandbar.json`
         else to install.
       </Paragraph>
     </ContentWrapper>
-    <InstallCommand />
+    <CodeBlock code={INSTALL_COMMAND} copyEventCommand="install" />
     <Grid medium={3}>
       <ContentWrapper>
         <Eyebrow>01</Eyebrow>
