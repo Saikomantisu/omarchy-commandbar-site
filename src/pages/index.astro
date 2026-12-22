@@ -16,10 +16,10 @@ import Accordion from "@/components/interactive/Accordion.astro";
 import AccordionItem from "@/components/interactive/AccordionItem.astro";
 import CodeBlock from "@/components/interactive/CodeBlock.astro";
 import { getFeatureGroups } from "@/data/feature-groups";
+import { getPluginVersion } from "@/data/plugin-version";
 import FeatureExplorer from "@/components/content/FeatureExplorer.astro";
 import HeroDesktop from "@/components/content/HeroDesktop.astro";
 import {
-  COMMAND_BAR_VERSION,
   GITHUB_URL,
   INSTALL_COMMAND,
   MARKETPLACE_URL,
@@ -29,6 +29,7 @@ import {
 } from "@/consts.ts";
 
 const featureGroups = await getFeatureGroups();
+const pluginVersion = await getPluginVersion();
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -39,7 +40,7 @@ const structuredData = {
   image: new URL(withBase(SITE_IMAGE), Astro.site).href,
   applicationCategory: "UtilitiesApplication",
   operatingSystem: "Omarchy (Arch Linux)",
-  softwareVersion: COMMAND_BAR_VERSION,
+  softwareVersion: pluginVersion,
   license: "https://opensource.org/licenses/MIT",
   codeRepository: GITHUB_URL,
 };
@@ -69,7 +70,7 @@ rm -rf ~/.cache/omarchy-commandbar ~/.config/omarchy/extensions/commandbar.json`
   <!-- hero -->
   <Section paddingTop="small" paddingBottom="medium" align="center">
     <ContentWrapper centered={true}>
-      <Eyebrow variant="tag">v{COMMAND_BAR_VERSION} · Current release</Eyebrow>
+      <Eyebrow variant="tag">v{pluginVersion} · Current release</Eyebrow>
       <Heading tag="h1">Spotlight bar for Omarchy.</Heading>
       <Paragraph
         variant="large"

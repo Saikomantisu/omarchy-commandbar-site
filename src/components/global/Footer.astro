@@ -1,6 +1,6 @@
 ---
 import { withBase } from "@/utils/paths.ts";
-import { GITHUB_URL, SITE_NAME } from "@/consts.ts";
+import { AUTHOR_URL, AUTHOR_X_URL, GITHUB_URL, SITE_NAME } from "@/consts.ts";
 
 interface Props {
   /** Set to `false` to omit the component. */
@@ -69,6 +69,26 @@ const { render = true } = Astro.props;
         <p class="footer_copyright text-style-small">
           &copy; <span id="year">{new Date().getFullYear()}</span>&#160;Command
           Bar. An Omarchy plugin, released under the MIT license.
+        </p>
+        <p class="footer_credit text-style-small">
+          Made by{" "}
+          <a
+            class="footer_credit_link"
+            href={AUTHOR_URL}
+            target="_blank"
+            rel="noopener author"
+          >
+            Rav
+          </a>
+          {" · "}
+          <a
+            class="footer_credit_link"
+            href={AUTHOR_X_URL}
+            target="_blank"
+            rel="noopener"
+          >
+            @ravdotdev on X
+          </a>
         </p>
       </div>
     </div>
@@ -159,12 +179,29 @@ const { render = true } = Astro.props;
     }
 
     .footer_bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-2) var(--space-6);
       padding-top: var(--space-4);
       border-top: var(--border-width) solid var(--border);
     }
 
-    .footer_copyright {
+    .footer_copyright,
+    .footer_credit {
       color: var(--text-2);
+    }
+
+    .footer_credit_link {
+      color: var(--text);
+      font-weight: var(--primary-medium);
+      text-decoration: none;
+      transition: color var(--hover-duration) var(--hover-ease);
+      @media (hover: hover) {
+        &:hover {
+          color: var(--text-2);
+        }
+      }
     }
   }
 </style>
