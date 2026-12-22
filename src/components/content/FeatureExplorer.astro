@@ -262,13 +262,13 @@ const image = await getImage({
         }
       }
       @media (width >= 64rem) {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
         gap: var(--space-7);
         .feature-explorer_preview {
           justify-self: end;
         }
         &.reversed {
-          grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+          grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
           .feature-explorer_content {
             order: 2;
           }
@@ -340,7 +340,7 @@ const image = await getImage({
     }
     .feature-explorer_preview {
       width: 100%;
-      max-width: 52rem;
+      max-width: 38rem;
       min-width: 0;
       justify-self: center;
     }
