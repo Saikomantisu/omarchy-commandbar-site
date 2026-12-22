@@ -88,13 +88,41 @@ const image = await getImage({
             role="img"
             aria-label={`${scene.query}. ${scene.rows.map((row) => row.title).join(", ")}. Sample interface preview.`}
           >
-            <div class="feature-explorer_window" aria-hidden="true">
+            <div
+              class:list={["feature-explorer_window", scene.preview && "split"]}
+              aria-hidden="true"
+            >
               <div class="feature-explorer_input">
                 <span class="feature-explorer_search">⌕</span>
                 <span>{scene.query}</span>
                 <span class="feature-explorer_cursor" />
+                {scene.preview && (
+                  <span class="feature-explorer_mode">
+                    <span class="feature-explorer_glyph">
+                      {scene.preview.modeIcon}
+                    </span>
+                    {scene.preview.mode}
+                  </span>
+                )}
               </div>
+              {scene.preview && (
+                <div class="feature-explorer_filters">
+                  {scene.preview.filters.map((filter, filterIndex) => (
+                    <span
+                      class:list={[
+                        "feature-explorer_filter",
+                        filterIndex === 0 && "selected",
+                      ]}
+                    >
+                      {filter}
+                    </span>
+                  ))}
+                </div>
+              )}
               <div class="feature-explorer_results">
+                {scene.preview && (
+                  <p class="feature-explorer_section">{scene.rows[0].group}</p>
+                )}
                 {scene.rows.map((row, rowIndex) => (
                   <div
                     class:list={[
@@ -103,8 +131,12 @@ const image = await getImage({
                       row.hero && "answer",
                     ]}
                   >
-                    <span class="feature-explorer_icon">
-                      {scene.label === "Files" ? "▤" : row.icon}
+                    <span
+                      class="feature-explorer_icon"
+                      style={row.swatch && { background: row.swatch }}
+                    >
+                      {!row.swatch &&
+                        (scene.label === "Files" ? "▤" : row.icon)}
                     </span>
                     <div class="feature-explorer_result-content">
                       <p class="feature-explorer_result-title">{row.title}</p>
@@ -114,15 +146,39 @@ const image = await getImage({
                         </p>
                       )}
                     </div>
-                    <span class="feature-explorer_key">Alt+{rowIndex + 1}</span>
+                    {!scene.preview && (
+                      <span class="feature-explorer_key">
+                        Alt+{rowIndex + 1}
+                      </span>
+                    )}
                   </div>
                 ))}
               </div>
+              {scene.preview && (
+                <div class="feature-explorer_detail">
+                  <p class="feature-explorer_body">{scene.preview.text}</p>
+                  {scene.preview.details.map((detail) => (
+                    <p class="feature-explorer_fact">
+                      <span class="feature-explorer_fact-label">
+                        {detail.label}
+                      </span>
+                      {detail.value}
+                    </p>
+                  ))}
+                </div>
+              )}
               <div class="feature-explorer_footer">
                 <span>{scene.rows[0].group}</span>
-                <span>
-                  {scene.rows[0].action}{" "}
-                  <span class="feature-explorer_key">↵</span>
+                <span class="feature-explorer_actions">
+                  {scene.preview?.keys.map(({ label, key }) => (
+                    <span>
+                      {label} <span class="feature-explorer_key">{key}</span>
+                    </span>
+                  ))}
+                  <span class="feature-explorer_primary">
+                    {scene.rows[0].action}{" "}
+                    <span class="feature-explorer_key">↵</span>
+                  </span>
                 </span>
               </div>
             </div>
@@ -424,6 +480,130 @@ const image = await getImage({
       border-top: 0.15cqw solid #ffffff1a;
       font-size: 2cqw;
       color: #9d9d9d;
+    }
+    .feature-explorer_actions {
+      display: flex;
+      gap: 2cqw;
+    }
+    .feature-explorer_scene:has(.split) {
+      padding: 4cqw;
+    }
+    .feature-explorer_window.split {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      padding: 2cqw;
+      .feature-explorer_input,
+      .feature-explorer_filters,
+      .feature-explorer_footer {
+        grid-column: 1 / -1;
+      }
+      .feature-explorer_input {
+        padding: 0.5cqw 0.5cqw 2cqw;
+      }
+      .feature-explorer_results {
+        border-top: 0;
+        padding: 0 1.5cqw 0 0;
+      }
+      .feature-explorer_result {
+        gap: 1.5cqw;
+        padding: 1.1cqw 1cqw;
+      }
+      .feature-explorer_icon {
+        width: 5cqw;
+        height: 5cqw;
+        font-size: 2.8cqw;
+      }
+      .feature-explorer_result-content {
+        gap: 0.4cqw;
+      }
+      .feature-explorer_result-title {
+        font-size: 2cqw;
+      }
+      .feature-explorer_result-subtitle {
+        overflow: hidden;
+        font-size: 1.6cqw;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .feature-explorer_footer {
+        font-size: 1.7cqw;
+      }
+      .feature-explorer_key {
+        font-size: 1.6cqw;
+      }
+      .feature-explorer_primary {
+        color: #dedede;
+      }
+    }
+    .feature-explorer_mode {
+      display: flex;
+      align-items: center;
+      gap: 0.8cqw;
+      margin-inline-start: auto;
+      padding: 0.5cqw 1.4cqw;
+      border-radius: 2cqw;
+      background: #ffffff10;
+      color: #d6a054;
+      font-size: 1.7cqw;
+    }
+    .feature-explorer_glyph {
+      font-family: "Command Bar symbols", var(--mono-family);
+    }
+    .feature-explorer_filters {
+      display: flex;
+      gap: 0.8cqw;
+      padding-block: 1.5cqw;
+      border-top: 0.15cqw solid #ffffff1a;
+    }
+    .feature-explorer_filter {
+      padding: 0.4cqw 1.1cqw;
+      border: 0.15cqw solid #ffffff26;
+      border-radius: 0.5cqw;
+      color: #a8a8a8;
+      font-size: 1.6cqw;
+      &.selected {
+        border-color: #d6a05466;
+        background: #ffffff10;
+        color: #d6a054;
+      }
+    }
+    .feature-explorer_section,
+    .feature-explorer_body,
+    .feature-explorer_fact {
+      margin: 0;
+      text-box: normal;
+      font-size: 1.6cqw;
+      line-height: 1.4;
+    }
+    .feature-explorer_section {
+      padding: 0 1cqw 0.8cqw;
+      color: #8d8d8d;
+    }
+    .feature-explorer_detail {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6cqw;
+      min-width: 0;
+      padding-inline-start: 1.5cqw;
+      border-inline-start: 0.15cqw solid #ffffff1a;
+    }
+    .feature-explorer_body {
+      flex: 1;
+      margin-bottom: 1cqw;
+      padding: 1.8cqw;
+      border: 0.15cqw solid #ffffff1f;
+      border-radius: 0.8cqw;
+      background: #ffffff0a;
+      font-size: 1.9cqw;
+      line-height: 1.6;
+      white-space: pre-line;
+    }
+    .feature-explorer_fact {
+      display: flex;
+    }
+    .feature-explorer_fact-label {
+      width: 9cqw;
+      color: #8d8d8d;
     }
   }
 </style>

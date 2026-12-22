@@ -2,15 +2,50 @@ label: Clipboard history
 description: Search what you copied with v. Enter pastes it into your app.
 category: tools-shortcuts
 order: 5
-query: v invoice
+query: v
 rows:
   - title: "Invoice #1042, Northwind Studio Amount: $2,400 Due: 15 January"
     subtitle: Text · 3 lines
     icon: 󰦨
     group: Recent
     action: Paste
-  - title: "Invoice #1038, Harbor Coffee Amount: $860 Paid: 2 December"
-    subtitle: Text · 3 lines
-    icon: 󰦨
+  - title: https://omarchy.org
+    subtitle: Link · omarchy.org
+    icon: 󰌹
     group: Recent
     action: Paste
+  - title: "#3ddc97"
+    subtitle: Colour · rgb(61, 220, 151)
+    swatch: "#3ddc97"
+    group: Recent
+    action: Paste
+  - title: Image, 1600 × 900
+    subtitle: Image · PNG
+    icon: 󰋩
+    group: Recent
+    action: Paste
+  - title: git log --oneline
+    subtitle: Code · 17 characters
+    icon: 󰅩
+    group: Recent
+    action: Paste
+preview:
+  mode: Clipboard
+  modeIcon: 󰅌
+  filters: [All, Text, Links, Colours, Code, Files, Images]
+  text: |-
+    Invoice #1042, Northwind Studio
+    Amount: $2,400
+    Due: 15 January
+  details:
+    - label: Kind
+      value: Text
+    - label: Length
+      value: 62 characters, 3 lines
+  keys:
+    - label: Kind
+      key: Tab
+    - label: Pin
+      key: Alt+P
+    - label: Copy
+      key: Ctrl+↵
