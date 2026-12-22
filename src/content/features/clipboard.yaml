@@ -1,0 +1,16 @@
+label: Clipboard history
+description: Search what you copied with v. Enter pastes it into your app.
+category: tools-shortcuts
+order: 5
+query: v invoice
+rows:
+  - title: "Invoice #1042, Northwind Studio Amount: $2,400 Due: 15 January"
+    subtitle: Text · 3 lines
+    icon: 󰦨
+    group: Recent
+    action: Paste
+  - title: "Invoice #1038, Harbor Coffee Amount: $860 Paid: 2 December"
+    subtitle: Text · 3 lines
+    icon: 󰦨
+    group: Recent
+    action: Paste

@@ -78,7 +78,8 @@ rm -rf ~/.cache/omarchy-commandbar ~/.config/omarchy/extensions/commandbar.json`
         class="color-faded line-height-huge text-wrap-balance"
       >
         Launch apps, switch windows, find files and calculate. Convert
-        currencies and units, all from <Kbd>Super</Kbd> <Kbd>.</Kbd>
+        currencies and paste from your clipboard history, all from
+        <Kbd>Super</Kbd> <Kbd>.</Kbd>
       </Paragraph>
       <ButtonWrapper>
         <Button element="link" href="#install">
@@ -109,9 +110,9 @@ rm -rf ~/.cache/omarchy-commandbar ~/.config/omarchy/extensions/commandbar.json`
       </div>
       <Paragraph slot="column2" maxWidth={36} class="color-faded">
         Type an app name or calculation directly. Use prefixes such as
-        <Kbd>w</Kbd> for windows, <Kbd>b</Kbd> for bookmarks, <Kbd>:</Kbd>
-        for emoji and <Kbd>kill</Kbd> for processes. Type <Kbd>?</Kbd> for help
-        and examples.
+        <Kbd>w</Kbd> for windows, <Kbd>b</Kbd> for bookmarks, <Kbd>v</Kbd>
+        for clipboard history, <Kbd>:</Kbd> for emoji and <Kbd>kill</Kbd> for
+        processes. Type <Kbd>?</Kbd> for help and examples.
       </Paragraph>
     </ContentWrapper>
   </Section>
@@ -236,8 +237,20 @@ rm -rf ~/.cache/omarchy-commandbar ~/.config/omarchy/extensions/commandbar.json`
             exchange rates and keeps them for a day. Web searches open in your
             browser. AI prompts go to the agent or chat site you pick. File
             search reads file names, never what's inside them. Bookmarks come
-            straight from your browser's profile on disk, and the cache stays
-            local.
+            straight from your browser's profile on disk. Clipboard history is
+            read from Omarchy's own file and never changed. Copies a password
+            manager marks as secret don't show up, because Omarchy skips them.
+            The cache and your pins stay local.
+          </Paragraph>
+        </AccordionItem>
+        <AccordionItem heading="How does clipboard history work?">
+          <Paragraph class="color-faded">
+            Type v and a space to see everything you copied, with a preview
+            beside the list. Add a few words to search it. Enter pastes into the
+            app you were in, and Ctrl + Enter copies without pasting. Tab shows
+            only text, links, colors, code, files or images. Alt + P pins an
+            entry, so it stays after Omarchy drops it. To delete one, use
+            Omarchy's own clipboard panel on Super + Ctrl + V.
           </Paragraph>
         </AccordionItem>
         <AccordionItem heading="What does the ai command do?">
