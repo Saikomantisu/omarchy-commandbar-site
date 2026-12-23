@@ -3,7 +3,7 @@ import Star from "@lucide/astro/icons/star";
 import { siGithub } from "simple-icons";
 import { withBase } from "@/utils/paths.ts";
 import NavLink from "@/components/global/NavLink.astro";
-import { GITHUB_URL, SITE_NAME } from "@/consts.ts";
+import { GITHUB_URL, MARKETPLACE_URL, SITE_NAME } from "@/consts.ts";
 
 interface Props {
   /** Set to `false` to omit the component. */
@@ -42,6 +42,9 @@ const { render = true, overlap = false } = Astro.props;
           <NavLink href={withBase("/#features")}>Features</NavLink>
           <NavLink href={withBase("/#configure")}>Configure</NavLink>
           <NavLink href={withBase("/#faq")}>FAQ</NavLink>
+          <NavLink href={MARKETPLACE_URL} target="_blank" rel="noopener">
+            Marketplace <span aria-hidden="true">↗</span>
+          </NavLink>
           <li><a class="nav_link nav_github" href={GITHUB_URL} target="_blank" rel="noopener noreferrer" data-repository-api={`https://api.github.com/repos${new URL(GITHUB_URL).pathname}`}>
             <svg class="nav_github_icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
               <path d={siGithub.path} />
@@ -97,7 +100,7 @@ const { render = true, overlap = false } = Astro.props;
     const menu = nav.querySelector<HTMLElement>(".nav_menu");
     if (!toggle || !menu) return;
 
-    const desktop = window.matchMedia("(width >= 48rem)");
+    const desktop = window.matchMedia("(width >= 64rem)");
     const setOpen = (open: boolean) => {
       nav.classList.toggle("open", open);
       toggle.setAttribute("aria-expanded", String(open));
@@ -163,7 +166,7 @@ const { render = true, overlap = false } = Astro.props;
         margin-top: 0;
       }
 
-      @media (width >= 48rem) {
+      @media (width >= 64rem) {
         .nav_logo_text {
           display: inline;
         }

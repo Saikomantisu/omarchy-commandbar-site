@@ -51,6 +51,7 @@ const content = await slotContent(Astro.slots);
 <style is:global>
   @layer components {
     .accordion_item {
+      isolation: isolate;
       interpolate-size: allow-keywords;
       border-bottom: var(--border-width) solid var(--border);
       transition: border-color var(--hover-duration) var(--hover-ease);
@@ -62,6 +63,8 @@ const content = await slotContent(Astro.slots);
     }
 
     .accordion_toggle {
+      position: relative;
+      z-index: 1;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -90,6 +93,8 @@ const content = await slotContent(Astro.slots);
 
     .accordion_item::details-content {
       block-size: 0;
+      margin-block-start: calc(var(--space-2) * -1);
+      padding-block-start: var(--space-2);
       overflow: hidden;
       content-visibility: hidden;
     }

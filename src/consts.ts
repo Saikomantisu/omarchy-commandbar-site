@@ -3,7 +3,7 @@ export const SITE_NAME = "Command Bar for Omarchy";
 
 /** Fallback meta description for pages that don't set their own. */
 export const SITE_DESCRIPTION =
-  "A Spotlight-style command bar for Omarchy. Launch apps, switch windows, search file names and bookmarks, calculate and run keyword commands with Super + Period.";
+  "A Spotlight-style command bar for Omarchy. Launch apps, switch windows, search files, bookmarks and clipboard history, and calculate with Super + Period.";
 
 /**
  * Canonical origin. Resolves canonical URLs, social images, and the sitemap.
@@ -49,4 +49,4 @@ export const PLUGIN_MANIFEST_URL =
  * Version shown when the manifest can't be read during a build, so the build
  * never fails on a network error. The live value comes from `PLUGIN_MANIFEST_URL`.
  */
-export const COMMAND_BAR_VERSION_FALLBACK = "1.4.1";
+export const COMMAND_BAR_VERSION_FALLBACK = "1.5.0";
