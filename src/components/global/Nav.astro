@@ -124,14 +124,17 @@ const { render = true, overlap = false } = Astro.props;
       }
     });
 
-    document.addEventListener("click", (event) => {
+    // pointerdown, because iOS sends no click for taps on plain content.
+    document.addEventListener("pointerdown", (event) => {
       if (event.target instanceof Node && !nav.contains(event.target))
         setOpen(false);
     });
 
     nav.addEventListener("focusout", (event) => {
+      // iOS doesn't focus tapped links, so relatedTarget is null on a tap.
+      // Closing then would hide the menu before the click lands.
       if (
-        !(event.relatedTarget instanceof Node) ||
+        event.relatedTarget instanceof Node &&
         !nav.contains(event.relatedTarget)
       ) {
         setOpen(false);
