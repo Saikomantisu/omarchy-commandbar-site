@@ -42,7 +42,10 @@ const ogLocale = SITE_LOCALE.replace("-", "_");
   @layer base, patterns, components, utilities;
 </style>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<Font cssVariable="--font-plex-sans" preload />
+<Font
+  cssVariable="--font-plex-sans"
+  preload={[{ weight: 400 }, { weight: 500 }]}
+/>
 <Font cssVariable="--font-jetbrains-nerd-mono" />
 <title>{pageTitle}</title>
 <meta name="description" content={description} />

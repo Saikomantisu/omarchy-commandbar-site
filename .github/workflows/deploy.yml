@@ -32,6 +32,7 @@ jobs:
         env:
           SITE_URL: https://${{ steps.pages.outputs.host }}
           SITE_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          GITHUB_TOKEN: ${{ github.token }}
 
   deploy:
     needs: build

@@ -24,17 +24,17 @@ export default defineConfig({
           {
             weight: 400,
             style: "normal",
-            src: ["./src/assets/fonts/ibm-plex-sans-400.ttf"],
+            src: ["./src/assets/fonts/ibm-plex-sans-400.woff2"],
           },
           {
             weight: 500,
             style: "normal",
-            src: ["./src/assets/fonts/ibm-plex-sans-500.ttf"],
+            src: ["./src/assets/fonts/ibm-plex-sans-500.woff2"],
           },
           {
             weight: 700,
             style: "normal",
-            src: ["./src/assets/fonts/ibm-plex-sans-700.ttf"],
+            src: ["./src/assets/fonts/ibm-plex-sans-700.woff2"],
           },
         ],
       },
@@ -48,17 +48,17 @@ export default defineConfig({
           {
             weight: 400,
             style: "normal",
-            src: ["./src/assets/fonts/jetbrains-nerd-mono-regular.ttf"],
+            src: ["./src/assets/fonts/jetbrains-nerd-mono-regular.woff2"],
           },
           {
             weight: 500,
             style: "normal",
-            src: ["./src/assets/fonts/jetbrains-nerd-mono-medium.ttf"],
+            src: ["./src/assets/fonts/jetbrains-nerd-mono-medium.woff2"],
           },
           {
             weight: 700,
             style: "normal",
-            src: ["./src/assets/fonts/jetbrains-nerd-mono-bold.ttf"],
+            src: ["./src/assets/fonts/jetbrains-nerd-mono-bold.woff2"],
           },
         ],
       },
