@@ -3,7 +3,7 @@ import type { HTMLAttributes } from "astro/types";
 import { getImage } from "astro:assets";
 import desktop from "@/assets/images/omarchy-wallpaper.jpg";
 import desktopBar from "@/assets/images/omarchy-desktop.png";
-import { getEntry } from "astro:content";
+import { getCollection } from "astro:content";
 
 type Props = HTMLAttributes<"div"> & {
   /** Set to `false` to omit the component. */
@@ -27,19 +27,59 @@ const topBar = await getImage({
   format: "webp",
   quality: 90,
 });
-const entry = await getEntry("features", "files");
-if (!entry) throw new Error("Missing feature: files");
-const scene = entry.data;
+const instanceId = `hero-desktop-${crypto.randomUUID()}`;
+const initialQuery = ".pdf";
+const exampleIds = ["apps", "windows", "calculator", "currency", "emoji"];
+const features = (await getCollection("features")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const examples = exampleIds.flatMap((id) =>
+  features.filter((feature) => feature.id === id).map(({ data }) => data),
+);
+const rows = [
+  ...features.flatMap(({ data }) =>
+    data.rows.map((row) => ({
+      ...row,
+      label: data.label,
+      query: data.query,
+      prefix: `${data.query} `.match(/^(?:[.:]|[a-z]\w* )/)?.[0],
+      kind: data.label === "Files" ? "file" : undefined,
+      example: undefined,
+    })),
+  ),
+  ...examples.slice(0, 3).map((data) => ({
+    title: data.label,
+    subtitle: data.description,
+    icon: data.rows[0].icon,
+    swatch: undefined,
+    group: "Examples",
+    action: "Try",
+    label: undefined,
+    query: undefined,
+    prefix: undefined,
+    kind: undefined,
+    example: data.query,
+  })),
+  {
+    title: "",
+    subtitle: "",
+    icon: "=",
+    swatch: undefined,
+    group: "Calculator",
+    action: "Copy",
+    label: undefined,
+    query: undefined,
+    prefix: undefined,
+    kind: "sum",
+    example: undefined,
+  },
+];
+const initialRows = rows.filter((row) => row.query === initialQuery);
 ---
 
 {render && (
-  <div
-    class:list={["hero-desktop_wrap", className]}
-    role="img"
-    aria-label="An empty Omarchy desktop with its top status bar and orange ship-at-sea wallpaper. Command Bar is the only open window, searching .pdf and showing invoice.pdf and boarding-pass.pdf."
-    {...rest}
-  >
-    <div class="hero-desktop_screen" aria-hidden="true">
+  <div class:list={["hero-desktop_wrap", className]} {...rest}>
+    <div class="hero-desktop_screen">
       <img
         class="hero-desktop_image"
         src={screenshot.src}
@@ -63,70 +103,298 @@ const scene = entry.data;
           decoding="async"
         />
       </div>
-      <div class="hero-desktop_menu">
-        <div class="hero-desktop_input">
+      <div class="hero-desktop_menu" role="group" aria-label="Command Bar demo">
+        <label class="hero-desktop_input">
           <svg
             class="hero-desktop_search"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
             stroke-width="1.6"
+            aria-hidden="true"
           >
             <circle cx="10" cy="10" r="6.5" />
             <path d="m15 15 6 6" />
           </svg>
-          <span class="hero-desktop_query">
-            {scene.query}
+          <span
+            class="hero-desktop_field"
+            style={`--_length: ${initialQuery.length}`}
+          >
+            <input
+              class="hero-desktop_query"
+              type="text"
+              value={initialQuery}
+              placeholder="Search or type a sum"
+              role="combobox"
+              aria-label="Try Command Bar"
+              aria-autocomplete="list"
+              aria-expanded="true"
+              aria-controls={`${instanceId}-list`}
+              aria-activedescendant={`${instanceId}-${rows.indexOf(initialRows[0])}`}
+              autocomplete="off"
+              autocapitalize="none"
+              spellcheck="false"
+              readonly
+            />
             <span class="hero-desktop_caret" />
           </span>
-          <span class="hero-desktop_mode">Files</span>
-        </div>
+          <span class="hero-desktop_mode" aria-hidden="true">
+            {initialRows[0].group}
+          </span>
+        </label>
         <div class="hero-desktop_results">
-          <p class="hero-desktop_section">Files</p>
-          {scene.rows.map((row, index) => (
-            <div class:list={["hero-desktop_row", index === 0 && "selected"]}>
-              <svg
-                class="hero-desktop_file"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.4"
+          <p class="hero-desktop_section" aria-hidden="true">
+            {initialRows[0].group}
+          </p>
+          <div
+            class="hero-desktop_list"
+            id={`${instanceId}-list`}
+            role="listbox"
+            aria-label="Results"
+          >
+            {rows.map((row, index) => (
+              <div
+                class:list={["hero-desktop_row", row.kind]}
+                id={`${instanceId}-${index}`}
+                role="option"
+                aria-selected={row === initialRows[0] ? "true" : "false"}
+                hidden={!initialRows.includes(row)}
+                data-query={row.query}
+                data-prefix={row.prefix}
+                data-label={row.label}
+                data-group={row.group}
+                data-action={row.action}
+                data-example={row.example}
               >
-                <path d="M5 2h9l5 5v15H5Z M14 2v6h5 M8 12h8 M8 16h6" />
-              </svg>
-              <div class="hero-desktop_details">
-                <p class="hero-desktop_title">{row.title}</p>
-                <p class="hero-desktop_subtitle">{row.subtitle}</p>
+                {row.kind === "file" ? (
+                  <svg
+                    class="hero-desktop_icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.4"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 2h9l5 5v15H5Z M14 2v6h5 M8 12h8 M8 16h6" />
+                  </svg>
+                ) : (
+                  <span
+                    class="hero-desktop_icon"
+                    style={row.swatch && { background: row.swatch }}
+                    aria-hidden="true"
+                  >
+                    {!row.swatch && row.icon}
+                  </span>
+                )}
+                <div class="hero-desktop_details">
+                  <p class="hero-desktop_title">{row.title}</p>
+                  <p class="hero-desktop_subtitle">{row.subtitle}</p>
+                </div>
+                <span class="hero-desktop_shortcut" aria-hidden="true" />
               </div>
-              <span class="hero-desktop_key">Alt+{index + 1}</span>
-            </div>
-          ))}
+            ))}
+          </div>
+          <p class="hero-desktop_empty" hidden />
         </div>
-        <div class="hero-desktop_footer">
-          <span>Files</span>
+        <div class="hero-desktop_footer" aria-hidden="true">
+          <span class="hero-desktop_note">{initialRows[0].group}</span>
           <span class="hero-desktop_action">
-            Open <span class="hero-desktop_key">↵</span>
+            <span class="hero-desktop_verb">{initialRows[0].action}</span>
+            <span class="hero-desktop_key">↵</span>
           </span>
         </div>
+        <span class="hero-desktop_status sr-only" role="status" />
       </div>
+    </div>
+    <div
+      class="hero-desktop_examples"
+      role="group"
+      aria-label="Example searches"
+    >
+      {examples.map(({ query }) => (
+        <button class="hero-desktop_example" type="button">
+          {query}
+        </button>
+      ))}
     </div>
   </div>
 )}
 
+<script>
+  import { calculate } from "@/utils/calculate.ts";
+
+  document
+    .querySelectorAll<HTMLElement>(".hero-desktop_wrap")
+    .forEach((root) => {
+      const find = <T extends HTMLElement>(name: string) =>
+        root.querySelector<T>(`.hero-desktop_${name}`)!;
+      const input = find<HTMLInputElement>("query");
+      const field = find("field");
+      const mode = find("mode");
+      const section = find("section");
+      const list = find("list");
+      const empty = find("empty");
+      const note = find("note");
+      const action = find("action");
+      const verb = find("verb");
+      const status = find("status");
+      const rows = [...list.querySelectorAll<HTMLElement>(".hero-desktop_row")];
+      const sum = rows.find((row) => row.classList.contains("sum"))!;
+      let found = rows.filter((row) => !row.hidden);
+      let active = 0;
+
+      const search = (text: string) => {
+        const answer = calculate(text);
+        if (answer !== undefined) {
+          if (!Number.isFinite(answer)) return [];
+          const [title, subtitle] = sum.querySelectorAll("p");
+          title.textContent = String(Number(answer.toPrecision(12)));
+          subtitle.textContent = `= ${text.trim()}`;
+          return [sum];
+        }
+        const query = text.trimStart().toLowerCase();
+        const term = query.trim();
+        if (!term || term === "?") {
+          return rows.filter((row) => row.dataset.example);
+        }
+        const scenes = rows.filter((row) => row.dataset.query);
+        const exact = scenes.filter((row) => row.dataset.query === term);
+        if (exact.length) return exact;
+
+        const has = (row: HTMLElement, words: string) =>
+          words
+            .split(/\s+/)
+            .every((word) => row.textContent.toLowerCase().includes(word));
+        const started = scenes.filter(
+          (row) => /[a-z.:]/.test(term) && row.dataset.query!.startsWith(query),
+        );
+        const prefixed = scenes.filter(
+          ({ dataset }) => dataset.prefix && query.startsWith(dataset.prefix),
+        );
+        if (prefixed.length) {
+          return started.length
+            ? started
+            : prefixed.filter((row) =>
+                has(row, query.slice(row.dataset.prefix!.length).trim()),
+              );
+        }
+        if (term.length === 1) return started;
+        return [
+          ...new Set([
+            ...started,
+            ...scenes.filter((row) =>
+              row.dataset.label!.toLowerCase().includes(term),
+            ),
+            ...scenes.filter((row) => has(row, term)),
+          ]),
+        ];
+      };
+
+      const select = (index: number) => {
+        active = index;
+        const row = found[index];
+        rows.forEach((item) =>
+          item.setAttribute("aria-selected", String(item === row)),
+        );
+        if (row) input.setAttribute("aria-activedescendant", row.id);
+        else input.removeAttribute("aria-activedescendant");
+        note.textContent = row?.dataset.group ?? "Or pick an example below";
+        verb.textContent = row?.dataset.action ?? "";
+      };
+
+      const update = () => {
+        found = search(input.value).slice(0, 3);
+        list.append(...found);
+        rows.forEach((row) => {
+          row.hidden = !found.includes(row);
+        });
+        const groups = new Set(found.map((row) => row.dataset.group));
+        const group = groups.size === 1 ? [...groups][0]! : "Results";
+        const none = found.length === 0;
+        section.textContent = none ? "No results" : group;
+        mode.textContent = group;
+        mode.hidden = groups.size !== 1;
+        action.hidden = none;
+        empty.hidden = !none;
+        empty.textContent = !none
+          ? ""
+          : calculate(input.value) === undefined
+            ? "This demo has no match for that. Try browser, w term or 12 * 7."
+            : "That sum has no answer. Try 12 / 4.";
+        input.setAttribute("aria-expanded", String(!none));
+        field.style.setProperty("--_length", String(input.value.length));
+        status.textContent = none
+          ? empty.textContent
+          : `${found.length} ${found.length === 1 ? "result" : "results"}`;
+        select(0);
+      };
+
+      const show = (query: string) => {
+        input.value = query;
+        update();
+      };
+
+      const run = () => {
+        const row = found[active];
+        if (!row) return;
+        if (row.dataset.example) return show(row.dataset.example);
+        note.textContent = "Just a demo, nothing opens";
+        status.textContent = note.textContent;
+      };
+
+      input.readOnly = false;
+      input.addEventListener("input", update);
+      ["focus", "click"].forEach((type) =>
+        input.addEventListener(type, () => input.select(), { once: true }),
+      );
+      input.addEventListener("keydown", (event) => {
+        if (event.isComposing) return;
+        if (event.key === "Enter") run();
+        else if (event.key === "Escape") show("");
+        else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+          const step = event.key === "ArrowDown" ? 1 : -1;
+          if (found.length)
+            select((active + step + found.length) % found.length);
+        } else return;
+        event.preventDefault();
+      });
+      list.addEventListener("mousedown", (event) => event.preventDefault());
+      list.addEventListener("click", (event) => {
+        const index = found.findIndex((row) =>
+          row.contains(event.target as Node),
+        );
+        if (index < 0) return;
+        select(index);
+        run();
+      });
+      root
+        .querySelectorAll<HTMLButtonElement>(".hero-desktop_example")
+        .forEach((example) =>
+          example.addEventListener("click", () => show(example.textContent)),
+        );
+    });
+</script>
+
 <style is:global>
+  @font-face {
+    font-family: "Command Bar symbols";
+    src: url("../../assets/fonts/commandbar-symbols.woff2") format("woff2");
+    font-display: block;
+  }
+
   @layer components {
     .hero-desktop_wrap {
       container-type: inline-size;
       position: relative;
-      aspect-ratio: 16 / 9;
       width: 100%;
-      min-height: 20rem;
       max-width: 80rem;
       margin-inline: auto;
     }
     .hero-desktop_screen {
-      position: absolute;
-      inset: 0;
+      position: relative;
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      min-height: 22rem;
       overflow: hidden;
       isolation: isolate;
       background: #111;
@@ -135,7 +403,8 @@ const scene = entry.data;
       box-shadow: 0 2cqw 5cqw rgb(0 0 0 / 0.22);
     }
     .hero-desktop_image {
-      display: block;
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -169,9 +438,9 @@ const scene = entry.data;
       --_u: max(1cqw, 0.75rem);
       position: absolute;
       z-index: 2;
-      top: 45%;
+      top: calc(45% - 11 * var(--_u));
       left: 50%;
-      translate: -50% -50%;
+      translate: -50%;
       width: min(48 * var(--_u), 92cqw);
       padding: calc(1.15 * var(--_u));
       border: calc(0.12 * var(--_u)) solid #8a8a8a;
@@ -183,6 +452,10 @@ const scene = entry.data;
       font-size: calc(1.1 * var(--_u));
       line-height: 1.4;
       text-align: start;
+      &:has(.hero-desktop_query:focus-visible) {
+        outline: var(--focus-width) solid #d6a054;
+        outline-offset: calc(-0.12 * var(--_u));
+      }
     }
     .hero-desktop_input {
       display: flex;
@@ -190,25 +463,51 @@ const scene = entry.data;
       gap: calc(0.75 * var(--_u));
       min-height: calc(2.7 * var(--_u));
       padding-inline: calc(0.3 * var(--_u));
+      cursor: text;
     }
     .hero-desktop_search {
+      flex: none;
       width: calc(1.4 * var(--_u));
       height: calc(1.4 * var(--_u));
       color: #8d8d8d;
     }
-    .hero-desktop_query {
+    .hero-desktop_field {
       flex: 1;
-      font-size: calc(1.3 * var(--_u));
+      position: relative;
+      min-width: 0;
+      overflow: hidden;
+      font-size: max(1rem, 1.3 * var(--_u));
+      &:focus-within .hero-desktop_caret {
+        display: none;
+      }
+    }
+    .hero-desktop_query {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      outline: 0;
+      background: transparent;
+      color: inherit;
+      caret-color: currentColor;
+      &::placeholder {
+        color: #8d8d8d;
+        opacity: 1;
+      }
     }
     .hero-desktop_caret {
-      display: inline-block;
+      position: absolute;
+      top: 50%;
+      left: calc(var(--_length) * 1ch + 0.1em);
+      translate: 0 -50%;
       width: calc(0.09 * var(--_u));
       height: calc(1.4 * var(--_u));
-      margin-left: calc(0.12 * var(--_u));
       background: currentColor;
-      vertical-align: calc(-0.2 * var(--_u));
+      pointer-events: none;
     }
     .hero-desktop_mode {
+      flex: none;
       padding: calc(0.2 * var(--_u)) calc(0.45 * var(--_u));
       color: #d6a054;
       background: #202020;
@@ -225,22 +524,37 @@ const scene = entry.data;
       font-size: calc(0.8 * var(--_u));
       color: #8d8d8d;
     }
+    .hero-desktop_list {
+      counter-reset: row;
+    }
     .hero-desktop_row {
+      counter-increment: row;
       display: flex;
       align-items: center;
       gap: calc(0.8 * var(--_u));
       min-height: calc(4.65 * var(--_u));
       padding: calc(0.6 * var(--_u)) calc(0.55 * var(--_u));
       border-radius: calc(0.2 * var(--_u));
-      &.selected {
+      cursor: pointer;
+      &[aria-selected="true"] {
         background: #242424;
         color: #d6a054;
       }
+      &.sum .hero-desktop_title {
+        font-size: calc(1.5 * var(--_u));
+        line-height: 1.2;
+      }
     }
-    .hero-desktop_file {
+    .hero-desktop_icon {
       flex: none;
+      display: grid;
+      place-items: center;
       width: calc(1.7 * var(--_u));
       height: calc(1.7 * var(--_u));
+      border-radius: calc(0.2 * var(--_u));
+      font-family: "Command Bar symbols", var(--mono-family);
+      font-size: calc(1.6 * var(--_u));
+      line-height: 1;
     }
     .hero-desktop_details {
       flex: 1;
@@ -262,6 +576,14 @@ const scene = entry.data;
       color: #8d8d8d;
       font-size: calc(0.9 * var(--_u));
     }
+    .hero-desktop_empty {
+      margin: 0;
+      padding: calc(0.6 * var(--_u)) calc(0.45 * var(--_u));
+    }
+    .hero-desktop_shortcut::before {
+      content: "Alt+" counter(row);
+    }
+    .hero-desktop_shortcut,
     .hero-desktop_key {
       flex: none;
       font-size: calc(0.75 * var(--_u));
@@ -282,6 +604,47 @@ const scene = entry.data;
       align-items: center;
       gap: calc(0.65 * var(--_u));
       color: #dedede;
+    }
+    .hero-desktop_menu [hidden] {
+      display: none;
+    }
+    .hero-desktop_examples {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      padding-top: var(--space-3);
+      @media (scripting: none) {
+        display: none;
+      }
+      @container (width >= 48rem) {
+        position: absolute;
+        z-index: 2;
+        inset-inline: 0;
+        top: calc(45% + 14.5 * max(1cqw, 0.75rem));
+        padding-top: 0;
+      }
+    }
+    .hero-desktop_example {
+      min-height: 2.75rem;
+      padding-inline: 0.875rem;
+      border: var(--border-width) solid #5c5c5c;
+      border-radius: var(--radius-small);
+      background: #111;
+      color: #dedede;
+      font-family: var(--mono-family);
+      font-size: 0.875rem;
+      transition:
+        border-color var(--hover-duration) var(--hover-ease),
+        scale var(--press-duration) var(--press-ease);
+      @media (hover: hover) {
+        &:hover {
+          border-color: #d6a054;
+        }
+      }
+      &:active {
+        scale: var(--press-scale);
+      }
     }
   }
 </style>

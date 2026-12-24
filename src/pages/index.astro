@@ -70,7 +70,7 @@ rm -rf ~/.cache/omarchy-commandbar ~/.config/omarchy/extensions/commandbar.json`
     set:html={JSON.stringify(structuredData).replace(/</g, "\\u003c")}
   />
   <!-- hero -->
-  <Section paddingTop="small" paddingBottom="medium" align="center">
+  <Section paddingTop="small" paddingBottom="medium" gap="6" align="center">
     <ContentWrapper centered={true}>
       <Eyebrow variant="tag">v{pluginVersion} · Current release</Eyebrow>
       <Heading tag="h1">Spotlight bar for Omarchy.</Heading>
@@ -83,13 +83,15 @@ rm -rf ~/.cache/omarchy-commandbar ~/.config/omarchy/extensions/commandbar.json`
         currencies and paste from your clipboard history, all from
         <Kbd>Super</Kbd> <Kbd>.</Kbd>
       </Paragraph>
-      <ButtonWrapper>
-        <Button element="link" href="#install">
-          Install Command Bar
-        </Button>
+      <CodeBlock
+        class="width-auto margin-top-5"
+        code={INSTALL_COMMAND}
+        copyEventCommand="install"
+      />
+      <ButtonWrapper marginTop="4">
         <Button
           element="link"
-          emphasis="secondary"
+          variant="link"
           href={GITHUB_URL}
           target="_blank"
           rel="noopener"
@@ -144,7 +146,7 @@ rm -rf ~/.cache/omarchy-commandbar ~/.config/omarchy/extensions/commandbar.json`
       </Paragraph>
     </ContentWrapper>
     <CodeBlock code={INSTALL_COMMAND} copyEventCommand="install" />
-    <Grid medium={3}>
+    <Grid class="gap-row-8" medium={3}>
       <ContentWrapper>
         <Eyebrow>01</Eyebrow>
         <Heading tag="h3" variant="h5">

@@ -80,6 +80,10 @@ const destinations = [
           placeholder="Try home, install, or 404 + 1"
           autocomplete="off"
           spellcheck="false"
+          role="combobox"
+          aria-autocomplete="list"
+          aria-controls="recovery-results"
+          aria-expanded="true"
           aria-describedby="recovery-hint"
         />
         <button class="not-found_submit" type="submit" aria-label="Run command">
@@ -109,10 +113,18 @@ const destinations = [
           <p class="not-found_detail"></p>
         </div>
       </div>
-      <nav class="not-found_results" aria-label="Recovery destinations">
+      <div
+        id="recovery-results"
+        class="not-found_results"
+        role="listbox"
+        aria-label="Recovery destinations"
+      >
         {destinations.map((item) => (
           <a
+            id={`recovery-${item.command}`}
             class="not-found_destination"
+            role="option"
+            aria-selected="false"
             href={item.href}
             data-command={item.command}
           >
@@ -128,9 +140,9 @@ const destinations = [
             </span>
           </a>
         ))}
-      </nav>
+      </div>
       <p class="not-found_hint" id="recovery-hint">
-        Try home, install, or 404 + 1. Enter to open.
+        Try home, install, or 404 + 1. Arrows to choose, Enter to open.
       </p>
     </div>
     <p class="not-found_aside">
@@ -148,6 +160,8 @@ const destinations = [
 )}
 
 <script>
+  import { calculate } from "@/utils/calculate.ts";
+
   document.querySelectorAll<HTMLElement>(".not-found_wrap").forEach((root) => {
     const input = root.querySelector<HTMLInputElement>(".not-found_input");
     const form = root.querySelector<HTMLFormElement>(".not-found_form");
@@ -165,29 +179,24 @@ const destinations = [
       path === "/404" || path === "/404.html" ? "/missing-page" : path;
     input.addEventListener("focus", () => input.select(), { once: true });
 
+    let selected: HTMLAnchorElement | undefined;
+    const select = (next: HTMLAnchorElement | undefined) => {
+      selected = next;
+      links.forEach((link) =>
+        link.setAttribute("aria-selected", String(link === next)),
+      );
+      if (next) input.setAttribute("aria-activedescendant", next.id);
+      else input.removeAttribute("aria-activedescendant");
+    };
+
     const update = () => {
       const query = input.value.trim().toLowerCase();
-      const expression = query.match(
-        /^(-?\d+(?:\.\d+)?)\s*([+\-*/×÷])\s*(-?\d+(?:\.\d+)?)$/,
-      );
-      let answer: number | undefined;
-      if (expression) {
-        const a = Number(expression[1]);
-        const b = Number(expression[3]);
-        const operator = expression[2];
-        answer =
-          operator === "+"
-            ? a + b
-            : operator === "-"
-              ? a - b
-              : operator === "*" || operator === "×"
-                ? a * b
-                : a / b;
-      }
+      const answer = calculate(query);
+      const expression = answer !== undefined;
       const recovery = query.startsWith("/") || query === "404";
       links.forEach((link) => {
         link.hidden =
-          Boolean(expression) ||
+          expression ||
           !(
             recovery ||
             !query ||
@@ -195,21 +204,37 @@ const destinations = [
             link.dataset.command?.includes(query)
           );
       });
-      const count = links.filter((link) => !link.hidden).length;
-      message.hidden = !expression && count > 0;
+      const first = links.find((link) => !link.hidden);
+      select(first);
+      input.setAttribute("aria-expanded", String(Boolean(first)));
+      message.hidden = !expression && Boolean(first);
       result.textContent = expression
         ? Number.isFinite(answer)
-          ? String(Number(answer!.toPrecision(12)))
+          ? String(Number(answer.toPrecision(12)))
           : "Even this bar has its limits."
         : "Nothing here by that name.";
       detail.textContent = expression
         ? "The page is missing. The calculator is doing fine."
         : "Try home, install, features, or github.";
     };
+    update();
     input.addEventListener("input", update);
+    input.addEventListener("keydown", (event) => {
+      const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
+      if (!step || !selected) return;
+      event.preventDefault();
+      const visible = links.filter((link) => !link.hidden);
+      const index = visible.indexOf(selected) + step;
+      select(visible.at(index % visible.length));
+      selected.scrollIntoView({ block: "nearest" });
+    });
+    links.forEach((link) => {
+      link.addEventListener("mousemove", () => select(link));
+      link.addEventListener("focus", () => select(link));
+    });
     form.addEventListener("submit", (event) => {
       event.preventDefault();
-      links.find((link) => !link.hidden)?.click();
+      selected?.click();
     });
   });
 </script>
@@ -312,13 +337,19 @@ const destinations = [
       height: 2.5rem;
       color: var(--text-2);
       background: var(--background-3);
+      transition: transform var(--press-duration) var(--press-ease);
+      &:active {
+        transform: scale(var(--press-scale));
+      }
+      @media (hover: hover) {
+        &:hover {
+          color: var(--brand-500);
+        }
+      }
     }
     .not-found_submit-icon {
       width: 1.25rem;
       height: 1.25rem;
-    }
-    .not-found_submit:hover {
-      color: var(--brand-500);
     }
     .not-found_message {
       display: flex;
@@ -364,9 +395,11 @@ const destinations = [
     .not-found_destination[hidden] {
       display: none;
     }
-    .not-found_destination:hover,
-    .not-found_destination:focus-visible {
+    .not-found_destination[aria-selected="true"] {
       background: var(--background-3);
+      .not-found_name {
+        color: var(--brand-500);
+      }
     }
     .not-found_icon {
       width: 2.5rem;
