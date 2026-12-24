@@ -42,6 +42,13 @@ The landing page is in `src/pages/index.astro` and design tokens are in `src/sty
 
 Edit command previews in `src/content/features/`. Copy an existing YAML entry to add a command; keep `files.yaml` for the hero. The schema is in `src/content.config.ts`.
 
+The code font in `src/assets/fonts/` holds only Latin letters, punctuation and arrows. Icons come from `commandbar-symbols.woff2`, a subset of Symbols Nerd Font Mono 3.5.1. A new icon in a YAML entry must be added to that file, or it won't show. List every `icon` and `modeIcon` code point, not only the new one:
+
+```sh
+pip install fonttools brotli
+pyftsubset SymbolsNerdFontMono-Regular.ttf --unicodes="U+F0070,U+F00C0,..." --flavor=woff2 --output-file=src/assets/fonts/commandbar-symbols.woff2
+```
+
 Desktop artwork comes from the [Omarchy Matte Black theme](https://github.com/omacom/omarchy/tree/master/themes/matte-black).
 
 [MIT license](LICENSE).

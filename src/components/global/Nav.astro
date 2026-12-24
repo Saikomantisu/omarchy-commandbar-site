@@ -3,7 +3,13 @@ import Star from "@lucide/astro/icons/star";
 import { siGithub } from "simple-icons";
 import { withBase } from "@/utils/paths.ts";
 import NavLink from "@/components/global/NavLink.astro";
-import { GITHUB_URL, MARKETPLACE_URL, SITE_NAME } from "@/consts.ts";
+import {
+  GITHUB_URL,
+  MARKETPLACE_URL,
+  SITE_LOCALE,
+  SITE_NAME,
+} from "@/consts.ts";
+import { getStars, REPOSITORY_API_URL } from "@/data/github-stars.ts";
 
 interface Props {
   /** Set to `false` to omit the component. */
@@ -13,6 +19,7 @@ interface Props {
 }
 
 const { render = true, overlap = false } = Astro.props;
+const stars = await getStars();
 ---
 
 {render && (
@@ -45,11 +52,11 @@ const { render = true, overlap = false } = Astro.props;
           <NavLink href={MARKETPLACE_URL} target="_blank" rel="noopener">
             Marketplace <span aria-hidden="true">↗</span>
           </NavLink>
-          <li><a class="nav_link nav_github" href={GITHUB_URL} target="_blank" rel="noopener noreferrer" data-repository-api={`https://api.github.com/repos${new URL(GITHUB_URL).pathname}`}>
+          <li><a class="nav_link nav_github" href={GITHUB_URL} target="_blank" rel="noopener noreferrer" data-repository-api={REPOSITORY_API_URL}>
             <svg class="nav_github_icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
               <path d={siGithub.path} />
             </svg>
-            GitHub <span class="nav_stars" hidden><Star class="nav_star_icon" aria-hidden="true" /> <span class="nav_star_count"></span> <span class="sr-only">stars</span></span>
+            GitHub <span class="nav_stars" hidden={stars === undefined}><Star class="nav_star_icon" aria-hidden="true" /> <span class="nav_star_count">{stars?.toLocaleString(SITE_LOCALE)}</span> <span class="sr-only">stars</span></span>
           </a></li>
         </ul>
       </nav>

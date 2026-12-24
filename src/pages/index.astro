@@ -47,14 +47,16 @@ const structuredData = {
 
 const config = `{
   "hotkey": "SUPER + PERIOD",
-  "currency": { "home": "EUR", "favorites": ["USD", "GBP"] },
-  "commands": [
-    {
-      "keyword": "aw",
-      "title": "Arch Wiki",
-      "open": "https://wiki.archlinux.org/index.php?search={q}"
-    }
-  ]
+  "currency": {
+    "home": "EUR",
+    "favorites": ["USD", "GBP"]
+  }
+}`;
+
+const customCommand = `{
+  "keyword": "aw",
+  "title": "Arch Wiki",
+  "open": "https://wiki.archlinux.org/?search={q}"
 }`;
 
 const removeCommands = `omarchy plugin remove io.github.saikomantisu.commandbar
@@ -270,10 +272,23 @@ rm -rf ~/.cache/omarchy-commandbar ~/.config/omarchy/extensions/commandbar.json`
         </AccordionItem>
         <AccordionItem heading="Can I add my own commands?">
           <Paragraph class="color-faded">
-            Yes. Add an entry to commands in your config with a keyword, a
-            title, and either a URL to open or a shell command to run. The Arch
-            Wiki example above is a good starting point.
+            Yes. Add an entry like this to the commands list in your config. Use
+            open for a URL or run for a shell command. Your list replaces the{" "}
+            <a
+              href={`${GITHUB_URL}/blob/main/config.default.json`}
+              target="_blank"
+              rel="noopener"
+            >
+              built-in commands
+            </a>
+            instead of adding to them, so copy over the ones you want to keep.
           </Paragraph>
+          <CodeBlock
+            class="margin-top-4"
+            variant="plain"
+            label="Example command"
+            code={customCommand}
+          />
         </AccordionItem>
         <AccordionItem heading="Is it on the Omarchy plugin marketplace?">
           <Paragraph class="color-faded">
@@ -281,7 +296,7 @@ rm -rf ~/.cache/omarchy-commandbar ~/.config/omarchy/extensions/commandbar.json`
             <a href={MARKETPLACE_URL} target="_blank" rel="noopener noreferrer">
               Omarchy plugin marketplace
             </a>
-            , and it installs the same way from there.
+            and it installs the same way from there.
           </Paragraph>
         </AccordionItem>
         <AccordionItem heading="How do I remove it?">
@@ -290,6 +305,7 @@ rm -rf ~/.cache/omarchy-commandbar ~/.config/omarchy/extensions/commandbar.json`
             your config.
           </Paragraph>
           <CodeBlock
+            class="margin-top-4"
             variant="plain"
             label="Terminal"
             code={removeCommands}
