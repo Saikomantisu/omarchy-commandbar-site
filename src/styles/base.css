@@ -41,7 +41,12 @@
 
   /* Opening motion */
   --open-duration: var(--hover-duration);
-  --open-ease: var(--hover-ease);
+  --open-ease: cubic-bezier(0.23, 1, 0.32, 1);
+
+  /* Press motion */
+  --press-duration: 160ms;
+  --press-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --press-scale: 0.97;
 
   /* Radius */
   --radius-small: 0.5rem;

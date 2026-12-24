@@ -39,7 +39,8 @@ const title = label ?? (variant === "command" ? "Terminal" : undefined);
     <div class="code-block_bar">
       <p class="code-block_label text-style-small">{title}</p>
       <button class="code-block_copy text-style-small" type="button" data-umami-event={copyEventCommand ? "copy" : undefined} data-umami-event-command={copyEventCommand} hidden>
-        Copy
+        <span class="code-block_copy-label">Copy</span>
+        <span class="code-block_copy-label" aria-hidden="true">Copied</span>
       </button>
     </div>
     <pre class="code-block_pre"><code class="code-block_code">{code}</code></pre>
@@ -56,23 +57,26 @@ const title = label ?? (variant === "command" ? "Terminal" : undefined);
       const status = block.querySelector<HTMLElement>("[role=status]");
       if (!button || !code) return;
 
+      const [copy, copied] = button.querySelectorAll(".code-block_copy-label");
+      const show = (done: boolean, message: string) => {
+        copy.setAttribute("aria-hidden", String(done));
+        copied.setAttribute("aria-hidden", String(!done));
+        if (status) status.textContent = message;
+      };
+
       let timer = 0;
       button.hidden = false;
 
       button.addEventListener("click", async () => {
         try {
           await navigator.clipboard.writeText(code.textContent ?? "");
+          show(true, "Copied to clipboard");
         } catch {
           window.getSelection()?.selectAllChildren(code);
-          return;
+          show(false, "Couldn't copy. The text is selected instead.");
         }
-        button.textContent = "Copied";
-        if (status) status.textContent = "Copied to clipboard";
         window.clearTimeout(timer);
-        timer = window.setTimeout(() => {
-          button.textContent = "Copy";
-          if (status) status.textContent = "";
-        }, 2000);
+        timer = window.setTimeout(() => show(false, ""), 2000);
       });
     });
 </script>
@@ -106,7 +110,9 @@ const title = label ?? (variant === "command" ? "Terminal" : undefined);
     }
 
     .code-block_copy {
+      display: grid;
       flex: none;
+      place-items: center;
       padding: 0.6em 1em;
       color: var(--text);
       border: var(--border-width) solid var(--border);
@@ -114,7 +120,11 @@ const title = label ?? (variant === "command" ? "Terminal" : undefined);
       transition:
         background-color var(--hover-duration) var(--hover-ease),
         color var(--hover-duration) var(--hover-ease),
-        border-color var(--hover-duration) var(--hover-ease);
+        border-color var(--hover-duration) var(--hover-ease),
+        transform var(--press-duration) var(--press-ease);
+      &:active {
+        transform: scale(var(--press-scale));
+      }
       @media (hover: hover) {
         &:hover {
           background-color: var(--text);
@@ -123,7 +133,18 @@ const title = label ?? (variant === "command" ? "Terminal" : undefined);
         }
       }
       &[hidden] {
-        display: none;
+        visibility: hidden;
+      }
+    }
+
+    .code-block_copy-label {
+      grid-area: 1 / 1;
+      transition:
+        opacity var(--press-duration) var(--press-ease),
+        filter var(--press-duration) var(--press-ease);
+      &[aria-hidden="true"] {
+        opacity: 0;
+        filter: blur(0.125rem);
       }
     }
 

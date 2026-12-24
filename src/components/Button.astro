@@ -175,7 +175,11 @@ const named = {
       transition:
         background-color var(--hover-duration) var(--hover-ease),
         color var(--hover-duration) var(--hover-ease),
-        border-color var(--hover-duration) var(--hover-ease);
+        border-color var(--hover-duration) var(--hover-ease),
+        transform var(--press-duration) var(--press-ease);
+      &:active:not(:disabled, .link, .card_wrap *) {
+        transform: scale(var(--press-scale));
+      }
       @media (hover: hover) {
         &:hover:not(:disabled) {
           background-color: var(--button-background-hover);
