@@ -4,6 +4,9 @@ import { getImage } from "astro:assets";
 import desktop from "@/assets/images/omarchy-wallpaper.jpg";
 import desktopBar from "@/assets/images/omarchy-desktop.png";
 import { getCollection } from "astro:content";
+import Icon from "@/components/media/Icon.astro";
+import ThreadStatus from "@/components/content/ThreadStatus.astro";
+import { providerLogos } from "@/data/provider-logos";
 
 type Props = HTMLAttributes<"div"> & {
   /** Set to `false` to omit the component. */
@@ -52,6 +55,8 @@ const rows = [
     subtitle: data.description,
     icon: data.rows[0].icon,
     swatch: undefined,
+    logo: undefined,
+    status: undefined,
     group: "Examples",
     action: "Try",
     label: undefined,
@@ -65,6 +70,8 @@ const rows = [
     subtitle: "",
     icon: "=",
     swatch: undefined,
+    logo: undefined,
+    status: undefined,
     group: "Calculator",
     action: "Copy",
     label: undefined,
@@ -183,12 +190,19 @@ const initialRows = rows.filter((row) => row.query === initialQuery);
                     style={row.swatch && { background: row.swatch }}
                     aria-hidden="true"
                   >
-                    {!row.swatch && row.icon}
+                    {row.logo ? (
+                      <Icon src={providerLogos[row.logo]} variant="small" />
+                    ) : (
+                      !row.swatch && row.icon
+                    )}
                   </span>
                 )}
                 <div class="hero-desktop_details">
                   <p class="hero-desktop_title">{row.title}</p>
-                  <p class="hero-desktop_subtitle">{row.subtitle}</p>
+                  <p class="hero-desktop_subtitle">
+                    {row.status && <ThreadStatus {...row.status} />}{" "}
+                    {row.subtitle}
+                  </p>
                 </div>
                 <span class="hero-desktop_shortcut" aria-hidden="true" />
               </div>

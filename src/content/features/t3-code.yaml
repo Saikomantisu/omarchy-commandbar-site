@@ -1,0 +1,30 @@
+label: T3 Code
+description: Jump to a thread with t3, or start one with t3 new. Needs T3 Code.
+category: tools-shortcuts
+order: 7
+query: t3
+rows:
+  - title: Fix the checkout total
+    subtitle: 2m ago · harbor-site
+    logo: claude
+    status: { label: Needs you, tone: input }
+    group: Threads
+    action: Open thread
+  - title: Add dark mode to settings
+    subtitle: 4m ago · harbor-site
+    logo: codex
+    status: { label: Working, tone: working }
+    group: Threads
+    action: Open thread
+  - title: Update the packages
+    subtitle: 38m ago · tide-app
+    logo: codex
+    status: { label: Failed, tone: failed }
+    group: Threads
+    action: Open thread
+  - title: Redesign the navigation
+    subtitle: 1h 4m ago · harbor-site
+    logo: claude
+    status: { label: Completed, tone: completed }
+    group: Threads
+    action: Open thread

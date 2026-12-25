@@ -1,0 +1,47 @@
+---
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Status text. */
+  label: string;
+  /** Status color. */
+  tone: "input" | "working" | "failed" | "completed";
+}
+
+const { render = true, label, tone } = Astro.props;
+---
+
+{render && <span class:list={["thread-status", tone]}>{label}</span>}
+
+<style is:global>
+  @layer components {
+    .thread-status {
+      --_tone: #6ee7b7;
+      margin-inline-end: 0.35em;
+      color: var(--_tone);
+      &::before {
+        content: "";
+        display: inline-block;
+        width: 0.5em;
+        height: 0.5em;
+        margin-inline-end: 0.45em;
+        border-radius: 50%;
+        background: var(--_tone);
+        vertical-align: 0.1em;
+      }
+      &.input {
+        --_tone: #a5b4fc;
+      }
+      &.working {
+        --_tone: #7dd3fc;
+      }
+      &.failed {
+        --_tone: #fca5a5;
+      }
+      .selected &,
+      [aria-selected="true"] & {
+        color: #d6a054;
+      }
+    }
+  }
+</style>

@@ -17,6 +17,13 @@ const features = defineCollection({
           subtitle: z.string().default(""),
           icon: z.string().default("⌕"),
           swatch: z.string().optional(),
+          logo: z.enum(["claude", "codex"]).optional(),
+          status: z
+            .object({
+              label: z.string().min(1),
+              tone: z.enum(["input", "working", "failed", "completed"]),
+            })
+            .optional(),
           group: z.string().default("Commands"),
           hero: z.boolean().default(false),
           action: z.string().default("Copy"),

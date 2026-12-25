@@ -59,6 +59,12 @@ const customCommand = `{
   "open": "https://wiki.archlinux.org/?search={q}"
 }`;
 
+const t3Config = `{
+  "t3": {
+    "projects": ["~/Code/my-app"]
+  }
+}`;
+
 const removeCommands = `omarchy plugin remove io.github.saikomantisu.commandbar
 rm -rf ~/.cache/omarchy-commandbar ~/.config/omarchy/extensions/commandbar.json`;
 ---
@@ -115,8 +121,9 @@ rm -rf ~/.cache/omarchy-commandbar ~/.config/omarchy/extensions/commandbar.json`
       <Paragraph slot="column2" maxWidth={36} class="color-faded">
         Type an app name or calculation directly. Use prefixes such as
         <Kbd>w</Kbd> for windows, <Kbd>b</Kbd> for bookmarks, <Kbd>v</Kbd>
-        for clipboard history, <Kbd>:</Kbd> for emoji and <Kbd>kill</Kbd> for
-        processes. Type <Kbd>?</Kbd> for help and examples.
+        for clipboard history, <Kbd>t3</Kbd> for T3 Code threads, <Kbd>:</Kbd>
+        for emoji and <Kbd>kill</Kbd> for processes. Type <Kbd>?</Kbd> for help
+        and examples.
       </Paragraph>
     </ContentWrapper>
   </Section>
@@ -244,7 +251,9 @@ rm -rf ~/.cache/omarchy-commandbar ~/.config/omarchy/extensions/commandbar.json`
             straight from your browser's profile on disk. Clipboard history is
             read from Omarchy's own file and never changed. Copies a password
             manager marks as secret don't show up, because Omarchy skips them.
-            The cache and your pins stay local.
+            T3 Code threads are read with its own t3 command, and a prompt you
+            type after t3 new goes to the T3 Code app as a draft. The cache and
+            your pins stay local.
           </Paragraph>
         </AccordionItem>
         <AccordionItem heading="How does clipboard history work?">
@@ -264,6 +273,35 @@ rm -rf ~/.cache/omarchy-commandbar ~/.config/omarchy/extensions/commandbar.json`
             run commands without asking you first. With no default set, you get
             the agent picker instead. Other results send the same prompt to chat
             sites you've set up, like ChatGPT or Claude.
+          </Paragraph>
+        </AccordionItem>
+        <AccordionItem heading="How do I use it with T3 Code?">
+          <Paragraph class="color-faded">
+            Add the projects you want to see to your config. Each has to be a
+            project in T3 Code already. Then type t3 to list their threads, with
+            the ones waiting on you first, and press Enter to open one in the
+            desktop app. You can also type t3 new and a prompt to open a draft,
+            which doesn't run until you send it, t3 pr for open pull requests,
+            or t3 usage for what's left of your subscription limits.
+          </Paragraph>
+          <CodeBlock
+            class="margin-top-4"
+            variant="plain"
+            label="~/.config/omarchy/extensions/commandbar.json"
+            code={t3Config}
+          />
+          <Paragraph class="color-faded margin-top-4">
+            It needs{" "}
+            <a
+              href="https://github.com/pingdotgg/t3code"
+              target="_blank"
+              rel="noopener"
+            >
+              T3 Code
+            </a>{" "}
+            0.1.16 or later with its t3 command, and t3 usage needs a version
+            after 0.1.17. If your config has its own providers list, add t3 to
+            it. Command Bar is unofficial and isn't affiliated with T3 Tools.
           </Paragraph>
         </AccordionItem>
         <AccordionItem heading="Can I change the hotkey?">
