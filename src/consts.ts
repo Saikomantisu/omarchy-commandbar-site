@@ -49,4 +49,4 @@ export const PLUGIN_MANIFEST_URL =
  * Version shown when the manifest can't be read during a build, so the build
  * never fails on a network error. The live value comes from `PLUGIN_MANIFEST_URL`.
  */
-export const COMMAND_BAR_VERSION_FALLBACK = "1.5.0";
+export const COMMAND_BAR_VERSION_FALLBACK = "1.6.0";

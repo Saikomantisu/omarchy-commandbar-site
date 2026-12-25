@@ -42,6 +42,8 @@ The landing page is in `src/pages/index.astro` and design tokens are in `src/sty
 
 Edit command previews in `src/content/features/`. Copy an existing YAML entry to add a command; keep `files.yaml` for the hero. The schema is in `src/content.config.ts`.
 
+A row can use a provider `logo` in place of its `icon`. The logos are in `src/assets/icons/` and come from [T3 Code](https://github.com/pingdotgg/t3code) ([license](src/assets/icons/t3-code-LICENSE.txt)).
+
 The code font in `src/assets/fonts/` holds only Latin letters, punctuation and arrows. Icons come from `commandbar-symbols.woff2`, a subset of Symbols Nerd Font Mono 3.5.1. A new icon in a YAML entry must be added to that file, or it won't show. List every `icon` and `modeIcon` code point, not only the new one:
 
 ```sh

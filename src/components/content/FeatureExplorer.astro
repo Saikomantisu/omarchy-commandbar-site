@@ -3,6 +3,9 @@ import type { HTMLAttributes } from "astro/types";
 import { getImage } from "astro:assets";
 import wallpaper from "@/assets/images/commandbar-showcase.webp";
 import type { FeatureGroup } from "@/data/feature-groups";
+import Icon from "@/components/media/Icon.astro";
+import ThreadStatus from "@/components/content/ThreadStatus.astro";
+import { providerLogos } from "@/data/provider-logos";
 import Heading from "@/components/typography/Heading.astro";
 import Paragraph from "@/components/typography/Paragraph.astro";
 
@@ -111,13 +114,18 @@ const image = await getImage({
                       class="feature-explorer_icon"
                       style={row.swatch && { background: row.swatch }}
                     >
-                      {!row.swatch &&
-                        (scene.label === "Files" ? "▤" : row.icon)}
+                      {row.logo ? (
+                        <Icon src={providerLogos[row.logo]} variant="small" />
+                      ) : (
+                        !row.swatch &&
+                        (scene.label === "Files" ? "▤" : row.icon)
+                      )}
                     </span>
                     <div class="feature-explorer_result-content">
                       <p class="feature-explorer_result-title">{row.title}</p>
                       {row.subtitle && (
                         <p class="feature-explorer_result-subtitle">
+                          {row.status && <ThreadStatus {...row.status} />}{" "}
                           {row.subtitle}
                         </p>
                       )}
